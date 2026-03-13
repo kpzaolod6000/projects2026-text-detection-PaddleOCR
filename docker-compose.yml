@@ -1,0 +1,20 @@
+services:
+  paddleocr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: paddleocr_app
+    volumes:
+      - .:/app                            # live sync of all project files
+      - ./data/input:/app/data/input      # drop images here
+      - ./data/output:/app/data/output    # results written here
+    stdin_open: true
+    tty: true
+    restart: always
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
