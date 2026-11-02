@@ -1,0 +1,26 @@
+# config.yaml
+# This file is read by the glmocr Python SDK.
+# It tells the SDK HOW and WHERE to process OCR requests.
+
+pipeline:
+
+  maas:
+    # MaaS = Model as a Service (Zhipu's cloud API).
+    # Setting enabled: false means we do NOT use the cloud.
+    # All processing happens locally on your RTX 3060.
+    enabled: false
+
+  ocr_api:
+    # The hostname of the server running the GLM-OCR model.
+    # "vllm-server" is the service name defined in docker-compose.yml.
+    # Docker's internal DNS automatically resolves this name to the
+    # correct container IP address. If running outside Docker, use "localhost".
+    api_host: vllm-server
+
+    # The port where the vLLM HTTP server is listening.
+    # Must match the --port flag in the vllm-server command.
+    api_port: 8080
+
+    # The model alias to use in API requests.
+    # Must match --served-model-name in docker-compose.yml.
+    model: glm-ocr

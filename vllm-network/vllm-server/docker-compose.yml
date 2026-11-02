@@ -1,0 +1,92 @@
+# vllm-server/docker-compose.yml
+#
+# This is a STANDALONE vLLM service.
+# It runs independently and any project can connect to it.
+# Start it once and leave it running — it's always available.
+#
+# Start with:  docker compose up -d
+# Stop with:   docker compose down
+
+services:
+
+  vllm-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # Use the NVIDIA runtime so the container accesses your RTX 3060.
+    runtime: nvidia
+
+    # Give this container a fixed hostname so other containers
+    # on the same network can reach it by name: "vllm-server"
+    hostname: vllm-server
+
+    # Container name is fixed so you can reference it easily:
+    #   docker logs vllm-server
+    #   docker exec -it vllm-server bash
+    container_name: vllm-server
+
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_HOME=/root/.cache/huggingface
+      # Uncomment if a model requires a HuggingFace token:
+      # - HUGGING_FACE_HUB_TOKEN=hf_your_token_here
+
+    volumes:
+      # Persistent model cache — survives container restarts.
+      # All projects share this same cache, so each model is
+      # downloaded only once regardless of how many projects use it.
+      - hf_cache:/root/.cache/huggingface
+
+    ports:
+      # Expose port 8090 to your host machine.
+      # Any project on your machine can reach vLLM at:
+      #   - Inside Docker network: http://vllm-server:8090
+      #   - From your host OS:     http://localhost:8090
+      - "8090:8090"
+
+    shm_size: "8g"
+
+    # Restart the server automatically if it crashes or after reboot.
+    # "unless-stopped" = always restart EXCEPT when you manually stop it.
+    restart: unless-stopped
+
+    command: >
+      --model zai-org/GLM-OCR --served-model-name glm-ocr --port 8090 --dtype float16 --gpu-memory-utilization 0.85 --max-model-len 8192 --allowed-local-media-path / --speculative-config '{"method": "mtp", "num_speculative_tokens": 1}'
+
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8090/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]
+
+    # Connect this container to a SHARED external network.
+    # Any project that also joins "vllm-network" can reach this server.
+    networks:
+      - vllm-network
+
+# ── Networks ──────────────────────────────────────────────────────────────────
+networks:
+  vllm-network:
+    # "name" sets the actual Docker network name (without folder prefix).
+    # Without this, Docker would name it "vllm-server_vllm-network".
+    name: vllm-network
+
+    # external: false means this file CREATES the network.
+    # Other projects will declare it as external: true (they join, not create).
+    external: false
+
+# ── Volumes ───────────────────────────────────────────────────────────────────
+volumes:
+  hf_cache:
+    name: vllm-hf-cache
+    # Fixed name so all projects reference the same cache volume.

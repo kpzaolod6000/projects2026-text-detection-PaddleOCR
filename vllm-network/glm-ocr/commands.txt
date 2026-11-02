@@ -1,0 +1,11 @@
+# 1. Start vllm-server (if not already running)
+cd vllm-server && docker compose up -d
+
+# 2. Start the client container (installs deps, then stays alive)
+cd glm-ocr-local && docker compose up -d
+
+# 3. Run example.py whenever you want
+docker exec -it glm-ocr-client python example.py
+
+# 4. Or open a shell to debug / run anything interactively
+docker exec -it glm-ocr-client bash

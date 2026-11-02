@@ -1,0 +1,51 @@
+# glm-ocr-local/docker-compose.yml
+#
+# The glm-ocr-client container stays alive permanently.
+# Run the script manually with:
+#   docker exec -it glm-ocr-client python example.py
+#
+# Requirements: vllm-server must already be running:
+#   cd ../vllm-server && docker compose up -d
+
+services:
+
+  glm-ocr-client:
+    image: python:3.12-slim
+    container_name: glm-ocr-client
+    working_dir: /app
+
+    volumes:
+      - ./example.py:/app/example.py
+      - ./images:/app/images
+      - ./output:/app/output
+
+    environment:
+      - PYTHONUNBUFFERED=1
+
+    # depends_on does NOT work across separate docker-compose files,
+    # so we poll the vllm-server health endpoint manually instead.
+    # Once healthy, installs deps and keeps the container alive with tail -f /dev/null.
+    command: >
+      bash -c "
+        apt-get update -qq &&
+        apt-get install -y -qq git curl &&
+        pip install --quiet openai &&
+        echo 'Waiting for vllm-server...' &&
+        until curl -sf http://vllm-server:8080/health; do
+          echo 'vllm-server not ready, retrying in 10s...';
+          sleep 10;
+        done &&
+        echo 'vllm-server is ready!' &&
+        echo 'Container ready. Run: docker exec -it glm-ocr-client python example.py' &&
+        tail -f /dev/null
+      "
+
+    restart: unless-stopped
+
+    networks:
+      - vllm-network
+
+networks:
+  vllm-network:
+    external: true
+    name: vllm-network

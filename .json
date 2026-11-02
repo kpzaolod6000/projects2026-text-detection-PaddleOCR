@@ -1,0 +1,194 @@
+{
+    "formato": "FORMATO ÚNICO DE ATENCIÓN - FUA",
+    "ministerio": "PERÚ Ministerio de Salud",
+    "seguro_integral": "Seguro Integral de Salud",
+    "numero_de_formato": "00002421 23 91056446",
+    "nombre_institucion": "HOSPITAL DE QUILLABAMBA",
+    "codigo_renaes_ipress": "02421",
+    "nombre_ipress": "HOSPITAL DE QUILLABAMBA",
+    "personal_que_atiende": {
+        "de_la_ipress": "X",
+        "itinerante": "",
+        "oferta_flexible": "",
+        "codigo_oferta_flexible": ""
+    },
+    "lugar_atencion": {
+        "intramural": "X",
+        "extramural": ""
+    },
+    "atencion": {
+        "ambulatoria": "X",
+        "referencia": "",
+        "emergencia": ""
+    },
+    "codigo_renaes_ipress": "2422",
+    "nombre_ipress_oferta_flexible": "HUAYANAY",
+    "n_hoja_referencia": "7732",
+    "identificacion": {
+        "tdi": "DNI",
+        "numero_documento_identidad": "24990525",
+        "direccion": "1102-24990525",
+        "codigo_del_asegurado_sis": "24990525",
+        "institucion": "",
+        "codigo_seguro": ""
+    },
+    "apellidos": {
+        "paterno": "CAVIDES",
+        "materno": "MESAHUANCA"
+    },
+    "nombres": {
+        "primer_nombre": "HERNAN",
+        "otros_nombres": ""
+    },
+    "sexo": "MASCULINO",
+    "fecha_probable_parto": "2 0",
+    "fecha_nacimiento": "0 4 1 2 1 9 6 9",
+    "fecha_fallecimiento": "2 0",
+    "historia_clinica": "24990525",
+    "etnia": "058",
+    "dni_cnv_rn": {
+        "1": "",
+        "2": "",
+        "3": ""
+    },
+    "fecha_atencion": {
+        "dia": "2",
+        "mes": "0",
+        "anio": "9"
+    },
+    "hora_atencion": "09:15",
+    "ups": "056",
+    "codigo_prestacion": "056",
+    "fecha_ingreso": "2 0",
+    "fecha_alta": "2 0",
+    "de_corte_administrativo": "2 0",
+    "concepto_prestacional": {
+        "atencion_directa": "X",
+        "cobertura_extraordinaria": "",
+        "carta_garantia": "",
+        "n_autorizacion": "",
+        "n_autorizacion": "",
+        "monto_si": "",
+        "monto_si": "",
+        "traslado": "",
+        "sepelio": "",
+        "natimuerto": "",
+        "obito": "",
+        "otros": ""
+    },
+    "destino_asegurado": {
+        "alta": "",
+        "citado": "",
+        "hospitalizado": "X",
+        "emergencia": "",
+        "consulta_externa": "",
+        "apoyo_diagnostico": "",
+        "contrareferido": "",
+        "fallecido": "",
+        "corte_administrativo": ""
+    },
+    "referido": "",
+    "se_refiere": "",
+    "codigo_renaes_ipress": "",
+    "nombre_ipress_refiere": "",
+    "n_hoja_refer": "",
+    "actividades_preventivas": {
+        "peso": "62",
+        "talla": "1.55",
+        "p_a": "126/72",
+        "de_la_gestante": {
+            "cpn": "",
+            "edad_gest": "",
+            "alt_parcial": "",
+            "control_puerperio": ""
+        },
+        "del_recien_nacido": {
+            "edad_gest": "",
+            "rn": "",
+            "apgar": "1 5"
+        },
+        "gestante_rn_nino_adolescente_joven_adulto_adultoMayor": {
+            "cred_n": "",
+            "pab": "89",
+            "r_n": "NO",
+            "prematuro": "NO",
+            "tapedp": "NO",
+            "tepsi": "NO"
+        },
+        "joven_adulto": {
+            "evaluacion_integral": "SI"
+        },
+        "adulto_mayor": {
+            "vacam": "SI",
+            "tamizaje_salud_mental": "SI",
+            "patol_norm": "SI"
+        },
+        "bajo_peso_al_nacer": "SI",
+        "enfer_congenita_secuela_al_nacer": "SI",
+        "consejeria_nutricional": "SI",
+        "consejeria_integral": "SI",
+        "corte_tardio_cordon": "SI",
+        "parto_vertical": "SI",
+        "n_familiares": "",
+        "gestpuerp_casa": "",
+        "imc": "2"
+    },
+    "vacunas": {
+        "bcg": "",
+        "dpt": "",
+        "apo": "",
+        "asa": "",
+        "spr": "",
+        "sr": "",
+        "hvb": "",
+        "influenza": "",
+        "parotiditis": "",
+        "rubeola": "",
+        "rotavirus": "",
+        "dt_adulto": "",
+        "ipv": "",
+        "pentavalente": "",
+        "antiamarilica": "",
+        "antineumoc": "",
+        "antitetanica": "",
+        "completas_para_la_edad": {
+            "yes": "",
+            "no": ""
+        },
+        "vph": "",
+        "varicela": "",
+        "grupo_riesgo_hvb": ""
+    },
+    "diagnosticos": [
+        {
+            "n": "1",
+            "descripcion": "Enfermedad de Parkinson"
+        }
+    ],
+    "ingreso": {
+        "tipo_dx": "P D R",
+        "cie_10": ".",
+        "tipo_dx": "D R",
+        "cie_10": "."
+    },
+    "egreso": {
+        "tipo_dx": "P D R",
+        "cie_10": ".",
+        "tipo_dx": "D R",
+        "cie_10": "."
+    },
+    "n_dni": "460 665",
+    "apellidos_nombres_responsable": "Pamela Delgado Valenzuela",
+    "especialidad": "Medicina",
+    "n_rne": "3176",
+    "egresado": "",
+    "responsable_atencion": "Pamela Delgado Valenzuela",
+    "firmas": {
+        "asegurado": "Hernan Caviedes Mesahuanca",
+        "apoderado": "",
+        "apoderado": "Hernan Caviedes Mesahuanca",
+        "nombres_apellidos": "Hernan Caviedes Mesahuanca"
+    },
+    "n_dni_apoderado": "24990525",
+    "huella_digital": "HUELLA DIGITAL DEL ASEGURADO O APODERADO"
+}
